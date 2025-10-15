@@ -3,7 +3,9 @@ package main
 import (
 	"flag"
 	"fmt"
+	"io"
 	"os"
+	"text/template/parse"
 )
 
 func main() {
@@ -32,5 +34,11 @@ func main() {
 	}
 
 	defer file.Close()
+
+	given, err := parse.Parse(file)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "ERROR: cannot parse input file %s: %v\n", inputPath, err)
+		os.Exit(1)
+	}
 
 }
