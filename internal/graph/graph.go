@@ -1,5 +1,11 @@
 package graph
 
+import (
+	"errors"
+	"fmt"
+	"sort"
+)
+
 type Graph struct {
 	Rooms    []Room
 	Relation [][]int // list of room indices - room to room connection
@@ -14,5 +20,42 @@ type Room struct {
 }
 
 func NewGraph(rooms []Room, links [][2]int, start, end int) (*Graph, error) {
-	return nil, nil
+	if start < 0 || start >= len(rooms) || end < 0 || end >= len(rooms) {
+		return nil, errors.New("invalid start or end index")
+	}
+	if start == end {
+		return nil, errors.New("start and end must be different rooms")
+	}
+
+	relation := make([][]int, len(rooms))
+	for _, link := range links {
+		first, second := link[0], link[1]
+		if first == second || first < 0 || second < 0 || first >= len(rooms) || second >= len(rooms) {
+			return nil, fmt.Errorf("invalid link %v", link)
+		}
+		relation[first] = append(relation[first], second)
+		relation[second] = append(relation[second], first)
+	}
+
+	for i := range relation {
+		relation[i] = uniqueSorted(relation[i])
+	}
+
+	graph := &Graph{Rooms: append([]Room(nil), rooms...), Relation: relation, Start: start, End: end}
+	return graph, nil
+}
+
+func uniqueSorted(a []int) []int {
+	if len(a) == 0 {
+		return a
+	}
+	sort.Ints(a)
+	j := 0
+	for i := 1; i < len(a); i++ {
+		if a[i] != a[j] {
+			j++
+			a[j] = a[i]
+		}
+	}
+	return a[:j+1]
 }
