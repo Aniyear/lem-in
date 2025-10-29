@@ -6,7 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="f0d86d88-587e-4386-bdc3-a80de43fa5d7" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/internal/graph/graph.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/graph/graph.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/internal/parse/parser.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/parse/parser.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -17,6 +16,9 @@
   <component name="GOROOT" url="file://$USER_HOME$/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.24.6.darwin-arm64" />
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="com.goide.dfa.ui.problems.view" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5

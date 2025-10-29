@@ -162,10 +162,10 @@ func Parse(r io.Reader) (*Parsed, error) {
 		return nil, err
 	}
 
-	rNames := make([]string, len(graphObj.Rooms))
+	rnames := make([]string, len(graphObj.Rooms))
 	for i, r := range graphObj.Rooms {
-		rNames[i] = r.Name
+		rnames[i] = r.Name
 	}
-	return &Parsed{Graph: graphObj, Ants: ants, Echo: lines, RoomName: rNames}, nil
+	return &Parsed{Graph: graphObj, Ants: ants, Echo: lines, RoomName: rnames}, nil
 
 }
