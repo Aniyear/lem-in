@@ -3,6 +3,7 @@ package paths
 import (
 	"container/list"
 	"lem-in/internal/graph"
+	"math"
 	"sort"
 )
 
@@ -90,4 +91,23 @@ func bfsShortest(graph *graph.Graph, used []bool) Path {
 		path[i], path[j] = path[j], path[i]
 	}
 	return Path(path)
+}
+
+func BestK(all []Path, ants int) (sel []Path, turns int) {
+	if len(all) == 0 {
+		return nil, math.MaxInt
+	}
+	bestTurns := math.MaxInt
+	bestK := 1
+	prefixEdgesSum := 0
+	for k := 1; k <= len(all); k++ {
+		// use path length in edges = len(path)-1
+		prefixEdgesSum += len(all[k-1]) - 1
+		turns := int(math.Ceil(float64(ants+prefixEdgesSum-k) / float64(k)))
+		if turns < bestTurns {
+			bestTurns = turns
+			bestK = k
+		}
+	}
+	return append([]Path(nil), all[:bestK]...), bestTurns
 }
