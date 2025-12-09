@@ -3,7 +3,6 @@ package graph
 import (
 	"errors"
 	"fmt"
-	"sort"
 )
 
 type Graph struct {
@@ -38,24 +37,25 @@ func NewGraph(rooms []Room, links [][2]int, start, end int) (*Graph, error) {
 	}
 
 	for i := range relation {
-		relation[i] = uniqueSorted(relation[i])
+		relation[i] = uniquePreserveOrder(relation[i])
 	}
 
 	graph := &Graph{Rooms: append([]Room(nil), rooms...), Relation: relation, Start: start, End: end}
 	return graph, nil
 }
 
-func uniqueSorted(a []int) []int {
+
+func uniquePreserveOrder(a []int) []int {
 	if len(a) == 0 {
 		return a
 	}
-	sort.Ints(a)
-	j := 0
-	for i := 1; i < len(a); i++ {
-		if a[i] != a[j] {
-			j++
-			a[j] = a[i]
+	seen := make(map[int]bool, len(a))
+	out := make([]int, 0, len(a))
+	for _, v := range a {
+		if !seen[v] {
+			seen[v] = true
+			out = append(out, v)
 		}
 	}
-	return a[:j+1]
+	return out
 }
