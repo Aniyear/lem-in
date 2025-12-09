@@ -79,9 +79,9 @@ func Schedule(sel []paths.Path, ants int) Plan {
 			}
 		}
 		sort.SliceStable(thisTurn, func(i, j int) bool {
-			if thisTurn[i].Room != thisTurn[j].Room {
-				return thisTurn[i].Room < thisTurn[j].Room
-			}
+			// if thisTurn[i].Room != thisTurn[j].Room {
+			// 	return thisTurn[i].Room < thisTurn[j].Room
+			// }
 			return thisTurn[i].Ant < thisTurn[j].Ant
 		})
 		if len(thisTurn) > 0 {
