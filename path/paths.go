@@ -4,41 +4,47 @@ import (
 	"container/list"
 	"lem-in/internal/graph"
 	"math"
+	"sort"
 )
 
 type Path []int
 
 func FindShortestPath(g *graph.Graph) []Path {
-	banned := make(map[[2]int]bool)
+	var used = make([]bool, len(g.Rooms))
+	used[g.Start] = false
+	used[g.End] = false
+
 	var all []Path
 
 	for {
-		p := bfsShortest(g, banned)
+		p := bfsShortest(g, used)
 		if p == nil {
 			break
 		}
 		all = append(all, p)
-		for i := 0; i+1 < len(p); i++ {
-			banned[[2]int{p[i], p[i+1]}] = true
+		// mark nodes excluding start/end
+		for _, v := range p[1 : len(p)-1] {
+			used[v] = true
 		}
 	}
 
-	// sort.SliceStable(all, func(i, j int) bool {
-	// 	if len(all[i]) != len(all[j]) {
-	// 		return len(all[i]) < len(all[j])
-	// 	}
-	// 	a, b := all[i], all[j]
-	// 	for k := 0; k < len(a) && k < len(b); k++ {
-	// 		if a[k] != b[k] {
-	// 			return a[k] < b[k]
-	// 		}
-	// 	}
-	// 	return len(a) < len(b)
-	// })
+	sort.SliceStable(all, func(i, j int) bool {
+		if len(all[i]) != len(all[j]) {
+			return len(all[i]) < len(all[j])
+		}
+		// lexicographic compare
+		a, b := all[i], all[j]
+		for k := 0; k < len(a) && k < len(b); k++ {
+			if a[k] != b[k] {
+				return a[k] < b[k]
+			}
+		}
+		return len(a) < len(b)
+	})
 	return all
 }
 
-func bfsShortest(graph *graph.Graph, banned map[[2]int]bool) Path {
+func bfsShortest(graph *graph.Graph, used []bool) Path {
 	n := len(graph.Rooms)
 	prev := make([]int, n)
 	for i := range prev {
@@ -56,11 +62,11 @@ func bfsShortest(graph *graph.Graph, banned map[[2]int]bool) Path {
 			break
 		}
 		for _, roomVal := range graph.Relation[roomNum] {
-			// если ребро (roomNum -> roomVal) забанено — пропустить
-			if banned[[2]int{roomNum, roomVal}] {
+			if prev[roomVal] != -1 {
 				continue
 			}
-			if prev[roomVal] != -1 {
+			// capacity: cannot enter banned nodes except end, also allow start transitions
+			if roomVal != graph.Start && roomVal != graph.End && used[roomVal] {
 				continue
 			}
 			prev[roomVal] = roomNum
@@ -72,6 +78,7 @@ func bfsShortest(graph *graph.Graph, banned map[[2]int]bool) Path {
 		return nil
 	}
 
+	// reconstruct
 	var path []int
 	for val := graph.End; ; val = prev[val] {
 		path = append(path, val)
@@ -79,6 +86,7 @@ func bfsShortest(graph *graph.Graph, banned map[[2]int]bool) Path {
 			break
 		}
 	}
+	// reverse
 	for i, j := 0, len(path)-1; i < j; i, j = i+1, j-1 {
 		path[i], path[j] = path[j], path[i]
 	}
